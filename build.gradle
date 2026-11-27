@@ -1,0 +1,86 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.6.1'
+}
+
+group = 'dev.clowiance'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+// api берется по минимальной поддерживаемой версии, плагин грузится и на 26.x
+def paperApi = '1.21-R0.1-SNAPSHOT'
+
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:${paperApi}"
+
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+    testCompileOnly 'org.projectlombok:lombok:1.18.48'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.48'
+
+    implementation 'com.zaxxer:HikariCP:7.0.2'
+    implementation 'org.postgresql:postgresql:42.7.15'
+    implementation 'com.h2database:h2:2.5.252'
+    implementation 'com.h2database:h2:2.5.252'
+
+    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs += ['-Xlint:-deprecation']
+}
+
+tasks.processResources {
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.test {
+    useJUnitPlatform()
+    // результат зависит от переменных окружения и базы, поэтому не кешируем
+    outputs.upToDateWhen { false }
+    outputs.doNotCacheIf('зависит от окружения') { true }
+}
+
+shadowJar {
+    archiveBaseName = 'cwBuyer'
+    archiveClassifier = ''
+    // дубликаты записей ломают ремаппер paper, поэтому по умолчанию лишние копии отбрасываются
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    // кроме файлов служб: они объединяются в один
+    filesMatching('META-INF/services/**') {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
+    mergeServiceFiles()
+    exclude 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/DEPENDENCIES', 'META-INF/maven/**',
+            'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/versions/**/module-info.class',
+            'module-info.class'
+    relocate 'com.zaxxer.hikari', 'dev.clowiance.buyer.libs.hikari'
+    relocate 'org.postgresql', 'dev.clowiance.buyer.libs.postgresql'
+    minimize {
+        exclude(dependency('org.postgresql:.*'))
+        exclude(dependency('com.h2database:.*'))
+        exclude(dependency('com.h2database:.*'))
+    }
+}
+
+tasks.build {
+    dependsOn shadowJar
+}

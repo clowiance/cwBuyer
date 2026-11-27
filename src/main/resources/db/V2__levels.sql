@@ -1,0 +1,11 @@
+ALTER TABLE buyer_profiles ADD COLUMN IF NOT EXISTS points_earned BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE buyer_profiles ADD COLUMN IF NOT EXISTS level INT NOT NULL DEFAULT 0;
+ALTER TABLE buyer_profiles ADD COLUMN IF NOT EXISTS tooltip_mode VARCHAR(16) NOT NULL DEFAULT 'EVERYWHERE';
+ALTER TABLE buyer_profiles ADD COLUMN IF NOT EXISTS message_mode VARCHAR(16) NOT NULL DEFAULT 'SOUND';
+
+CREATE TABLE IF NOT EXISTS buyer_category_points (
+    uuid     UUID        NOT NULL,
+    category VARCHAR(64) NOT NULL,
+    points   BIGINT      NOT NULL,
+    PRIMARY KEY (uuid, category)
+);

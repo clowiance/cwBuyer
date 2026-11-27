@@ -1,0 +1,138 @@
+# уровни скупщика
+# уровень выдается кнопкой в меню /buyer levels и дает постоянный бонус к цене сдачи до конца вайпа
+# бонус суммарный, а не за каждый уровень: уровень 5 с бонусом 100 это плюс 100 процентов ко всем продажам
+# прибавка к прошлому уровню в меню считается автоматически
+# параметры уровня:
+#   bonus: итоговый бонус к сдаче в процентах
+#   earned-points: сколько очков нужно заработать за вайп, покупки в магазине их не уменьшают
+#   coins: сколько монеток спишется при получении уровня, 0 если бесплатно
+#   opens: что открывает уровень, строка для описания в меню (необязательно)
+# замок и открытие сменных предложений в магазине настраиваются в config.yml, shop.rotating-unlock-levels
+
+# текстура головы на кнопке уровня в меню, по умолчанию голова подарка
+# свою можно взять на minecraft-heads.com, нужно значение Minecraft-URL в формате base64 (строка на eyJ...)
+# если пусто, будет обычная голова
+head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNlZjlhYTE0ZTg4NDc3M2VhYzEzNGE0ZWU4OTcyMDYzZjQ2NmRlNjc4MzYzY2Y3YjFhMjFhODViNyJ9fX0='
+
+levels:
+  # уровень 1
+  1:
+    bonus: 30
+    earned-points: 1000
+    coins: 0
+
+  # уровень 2
+  2:
+    bonus: 50
+    earned-points: 2500
+    coins: 5000
+
+  # уровень 3
+  3:
+    bonus: 70
+    earned-points: 6000
+    coins: 15000
+
+  # уровень 4
+  4:
+    bonus: 85
+    earned-points: 14000
+    coins: 40000
+
+  # уровень 5
+  5:
+    bonus: 100
+    earned-points: 30000
+    coins: 100000
+    opens: 'Четвёртое сменное предложение'
+
+  # уровень 6
+  6:
+    bonus: 110
+    earned-points: 50000
+    coins: 180000
+
+  # уровень 7
+  7:
+    bonus: 120
+    earned-points: 80000
+    coins: 300000
+
+  # уровень 8
+  8:
+    bonus: 130
+    earned-points: 130000
+    coins: 500000
+
+  # уровень 9
+  9:
+    bonus: 140
+    earned-points: 210000
+    coins: 800000
+
+  # уровень 10
+  10:
+    bonus: 150
+    earned-points: 330000
+    coins: 1200000
+    opens: 'Пятое сменное предложение'
+
+  # уровень 11
+  11:
+    bonus: 155
+    earned-points: 520000
+    coins: 2000000
+
+  # уровень 12
+  12:
+    bonus: 160
+    earned-points: 1000000
+    coins: 3200000
+
+  # уровень 13
+  13:
+    bonus: 165
+    earned-points: 1750000
+    coins: 5000000
+
+  # уровень 14
+  14:
+    bonus: 170
+    earned-points: 2500000
+    coins: 7000000
+
+  # уровень 15
+  15:
+    bonus: 175
+    earned-points: 3500000
+    coins: 10000000
+
+  # уровень 16
+  16:
+    bonus: 180
+    earned-points: 5000000
+    coins: 14000000
+
+  # уровень 17
+  17:
+    bonus: 185
+    earned-points: 7000000
+    coins: 20000000
+
+  # уровень 18
+  18:
+    bonus: 190
+    earned-points: 10000000
+    coins: 28000000
+
+  # уровень 19
+  19:
+    bonus: 195
+    earned-points: 14000000
+    coins: 40000000
+
+  # уровень 20
+  20:
+    bonus: 200
+    earned-points: 20000000
+    coins: 60000000

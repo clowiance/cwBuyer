@@ -1,0 +1,203 @@
+# предметы, которые принимает скупщик
+# формат записи предмета:
+#   МАТЕРИАЛ:
+#     name: Название в меню
+#     price: Базовая цена одной штуки в монетках
+#     difficulty: Сложность от 1 до 5 звезд (необязательно, иначе считается по порогам цены)
+# материалы, которых нет на версии сервера, пропускаются с предупреждением в консоли
+
+# порог цены для каждой следующей звезды сложности
+# предмет дороже первого порога получает 2 звезды, дороже второго 3 и так далее
+difficulty-thresholds:
+  - 20
+  - 60
+  - 450
+  - 1500
+
+# категории товаров, порядок как в меню
+categories:
+  # ресурсы из шахты
+  mine:
+    # название категории в меню
+    name: 'Ресурсы из шахты'
+    # иконка категории
+    icon: DIAMOND_PICKAXE
+    # предметы категории
+    items:
+      NETHER_BRICK:
+        name: 'Незерский кирпич'
+        price: 1
+      LAPIS_LAZULI:
+        name: 'Лазурит'
+        price: 5
+      REDSTONE:
+        name: 'Редстоуновая пыль'
+        price: 7
+      COAL:
+        name: 'Уголь'
+        price: 11
+      IRON_INGOT:
+        name: 'Железный слиток'
+        price: 58
+      GOLD_INGOT:
+        name: 'Золотой слиток'
+        price: 70
+      DIAMOND:
+        name: 'Алмаз'
+        price: 77
+      QUARTZ:
+        name: 'Незерский кварц'
+        price: 10
+      EMERALD:
+        name: 'Изумруд'
+        price: 830
+      NETHERITE_INGOT:
+        name: 'Незеритовый слиток'
+        price: 5151
+      NETHERITE_SCRAP:
+        name: 'Незеритовый лом'
+        price: 1277
+
+  # растительность
+  plants:
+    # название категории в меню
+    name: 'Растительность'
+    # иконка категории
+    icon: WHEAT
+    # предметы категории
+    items:
+      GLOW_BERRIES:
+        name: 'Светящиеся ягоды'
+        price: 40
+      BAMBOO:
+        name: 'Бамбук'
+        price: 13
+      NETHER_WART:
+        name: 'Незерский нарост'
+        price: 6
+      POTATO:
+        name: 'Картофель'
+        price: 11
+      POISONOUS_POTATO:
+        name: 'Ядовитый картофель'
+        price: 48
+      CACTUS:
+        name: 'Кактус'
+        price: 30
+      CARROT:
+        name: 'Морковь'
+        price: 48
+      WARPED_ROOTS:
+        name: 'Искаженные корни'
+        price: 10
+      CRIMSON_ROOTS:
+        name: 'Багровые корни'
+        price: 10
+      COCOA_BEANS:
+        name: 'Какао-бобы'
+        price: 10
+      KELP:
+        name: 'Ламинария'
+        price: 27
+      MELON_SLICE:
+        name: 'Ломтик арбуза'
+        price: 10
+      SUGAR_CANE:
+        name: 'Сахарный тростник'
+        price: 40
+      CHORUS_FRUIT:
+        name: 'Плод хоруса'
+        price: 58
+      WEEPING_VINES:
+        name: 'Плакучая лоза'
+        price: 30
+      TWISTING_VINES:
+        name: 'Вьющаяся лоза'
+        price: 38
+      CRIMSON_FUNGUS:
+        name: 'Багровый гриб'
+        price: 39
+      WARPED_FUNGUS:
+        name: 'Искаженный гриб'
+        price: 38
+      BEETROOT:
+        name: 'Свёкла'
+        price: 124
+      WHEAT:
+        name: 'Пшеница'
+        price: 132
+      BROWN_MUSHROOM:
+        name: 'Коричневый гриб'
+        price: 60
+      RED_MUSHROOM:
+        name: 'Красный гриб'
+        price: 56
+      MELON:
+        name: 'Арбуз'
+        price: 107
+      PUMPKIN:
+        name: 'Тыква'
+        price: 116
+      SWEET_BERRIES:
+        name: 'Сладкие ягоды'
+        price: 7
+
+  # лут с мобов
+  mobs:
+    # название категории в меню
+    name: 'Лут с мобов'
+    # иконка категории
+    icon: BONE
+    # предметы категории
+    items:
+      ROTTEN_FLESH:
+        name: 'Гнилая плоть'
+        price: 10
+      SUGAR:
+        name: 'Сахар'
+        price: 71
+      FEATHER:
+        name: 'Перо'
+        price: 67
+      STRING:
+        name: 'Нить'
+        price: 13
+      COOKED_PORKCHOP:
+        name: 'Жареная свинина'
+        price: 16
+      ARROW:
+        name: 'Стрела'
+        price: 11
+      COOKED_BEEF:
+        name: 'Стейк'
+        price: 28
+      ENDER_PEARL:
+        name: 'Эндер-жемчуг'
+        price: 27
+      BONE:
+        name: 'Кость'
+        price: 13
+      SPIDER_EYE:
+        name: 'Паучий глаз'
+        price: 36
+      GUNPOWDER:
+        name: 'Порох'
+        price: 55
+      LEATHER:
+        name: 'Кожа'
+        price: 34
+      SLIME_BALL:
+        name: 'Сгусток слизи'
+        price: 18
+      MAGMA_CREAM:
+        name: 'Сгусток магмы'
+        price: 28
+      BLAZE_ROD:
+        name: 'Огненный стержень'
+        price: 62
+      GHAST_TEAR:
+        name: 'Слеза гаста'
+        price: 426
+      WITHER_SKELETON_SKULL:
+        name: 'Череп визер-скелета'
+        price: 803

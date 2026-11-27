@@ -1,0 +1,341 @@
+# товары магазина скупщика
+# параметры товара:
+#   pool: DAILY (сменный товар: попадает на витрину случайно, цена пересчитывается несколько раз в сутки)
+#         RARE (редкий товар: всегда на витрине, цена фиксирована до конца вайпа, редких может быть до пяти)
+#   товары с kind: EXPERIENCE занимают отдельный слот опыта, один из них выбирается случайно
+#   kind: BOOSTER (бустер продаж), EXPERIENCE (опыт), ITEM (предмет), COMMAND (только команды)
+#   icon: материал иконки в меню
+#   name: название товара, цвета через &
+#   lore: описание под названием
+#   price: цена в очках скупщика, у сменных товаров базовая, итоговая колеблется на shop.price-variance
+#   commands: консольные команды после выдачи, доступны %player% и %uuid%
+# цены, которых нет на странице вики, подобраны ориентировочно, поправьте под свой сервер
+
+products:
+  # бустер скупщика +10% на 60 минут
+  buster-10:
+    pool: DAILY
+    kind: BOOSTER
+    icon: CLOCK
+    name: '&6Бустер скупщика &e+10% &6на 60 минут'
+    lore:
+      - '&7Повышает цену всех продаж'
+    price: 10000
+    booster:
+      percent: 10
+      minutes: 60
+
+  # бустер скупщика +15% на 60 минут
+  buster-15:
+    pool: DAILY
+    kind: BOOSTER
+    icon: CLOCK
+    name: '&6Бустер скупщика &e+15% &6на 60 минут'
+    lore:
+      - '&7Повышает цену всех продаж'
+    price: 20000
+    booster:
+      percent: 15
+      minutes: 60
+
+  # бустер скупщика +20% на 60 минут
+  buster-20:
+    pool: DAILY
+    kind: BOOSTER
+    icon: CLOCK
+    name: '&6Бустер скупщика &e+20% &6на 60 минут'
+    lore:
+      - '&7Повышает цену всех продаж'
+    price: 35000
+    booster:
+      percent: 20
+      minutes: 60
+
+  # опыт (x500 единиц)
+  xp-500:
+    pool: DAILY
+    kind: EXPERIENCE
+    icon: EXPERIENCE_BOTTLE
+    name: '&aОпыт &f(x500 единиц)'
+    price: 5000
+    experience: 500
+
+  # опыт (x1000 единиц)
+  xp-1000:
+    pool: DAILY
+    kind: EXPERIENCE
+    icon: EXPERIENCE_BOTTLE
+    name: '&aОпыт &f(x1000 единиц)'
+    price: 9000
+    experience: 1000
+
+  # опыт (x2500 единиц)
+  xp-2500:
+    pool: DAILY
+    kind: EXPERIENCE
+    icon: EXPERIENCE_BOTTLE
+    name: '&aОпыт &f(x2500 единиц)'
+    price: 20000
+    experience: 2500
+
+  # элитры
+  elytra:
+    pool: DAILY
+    kind: ITEM
+    icon: ELYTRA
+    name: '&fЭлитры'
+    price: 60000
+    item:
+      material: ELYTRA
+      amount: 1
+
+  # рассадник
+  spawner:
+    pool: DAILY
+    kind: ITEM
+    icon: SPAWNER
+    name: '&fРассадник'
+    price: 80000
+    item:
+      material: SPAWNER
+      amount: 1
+
+  # фермер II Книга
+  farmer-book:
+    pool: DAILY
+    kind: ITEM
+    icon: ENCHANTED_BOOK
+    name: '&dФермер II &fКнига'
+    lore:
+      - '&7Кастомные чары применяет ваш плагин чар'
+    price: 30000
+    item:
+      material: ENCHANTED_BOOK
+      name: '&dКнига &fФермер II'
+      lore:
+        - '&7Фермер II'
+
+  # кирка Stinger
+  stinger-pickaxe:
+    pool: DAILY
+    kind: ITEM
+    icon: NETHERITE_PICKAXE
+    name: '&6Кирка Stinger'
+    price: 40000
+    item:
+      material: NETHERITE_PICKAXE
+      name: '&6Кирка Stinger'
+      lore:
+        - '&7Выдана скупщиком'
+      unbreakable: true
+      enchants:
+        efficiency: 7
+        fortune: 4
+        unbreaking: 5
+        mending: 1
+
+  # кирка Eternity
+  eternity-pickaxe:
+    pool: DAILY
+    kind: ITEM
+    icon: NETHERITE_PICKAXE
+    name: '&bКирка Eternity'
+    price: 70000
+    item:
+      material: NETHERITE_PICKAXE
+      name: '&bКирка Eternity'
+      lore:
+        - '&7Выдана скупщиком'
+      unbreakable: true
+      enchants:
+        efficiency: 8
+        fortune: 5
+
+  # топор Eternity
+  eternity-axe:
+    pool: DAILY
+    kind: ITEM
+    icon: NETHERITE_AXE
+    name: '&bТопор Eternity'
+    price: 60000
+    item:
+      material: NETHERITE_AXE
+      name: '&bТопор Eternity'
+      lore:
+        - '&7Выдан скупщиком'
+      unbreakable: true
+      enchants:
+        efficiency: 8
+        sharpness: 6
+
+  # лопата Eternity
+  eternity-shovel:
+    pool: DAILY
+    kind: ITEM
+    icon: NETHERITE_SHOVEL
+    name: '&bЛопата Eternity'
+    price: 50000
+    item:
+      material: NETHERITE_SHOVEL
+      name: '&bЛопата Eternity'
+      lore:
+        - '&7Выдана скупщиком'
+      unbreakable: true
+      enchants:
+        efficiency: 8
+        fortune: 4
+
+  # золотая кирка Джейка
+  jake-pickaxe:
+    pool: DAILY
+    kind: ITEM
+    icon: GOLDEN_PICKAXE
+    name: '&eЗолотая кирка Джейка'
+    price: 90000
+    item:
+      material: GOLDEN_PICKAXE
+      name: '&eЗолотая кирка Джейка'
+      lore:
+        - '&7Выдана скупщиком'
+      unbreakable: true
+      enchants:
+        efficiency: 10
+        fortune: 3
+
+  # загадочное яйцо призыва ведьмы
+  egg-witch:
+    pool: DAILY
+    kind: ITEM
+    icon: WITCH_SPAWN_EGG
+    name: '&5Загадочное яйцо призыва ведьмы'
+    price: 100000
+    item:
+      material: WITCH_SPAWN_EGG
+      amount: 1
+
+  # загадочное яйцо призыва пиглина
+  egg-piglin:
+    pool: DAILY
+    kind: ITEM
+    icon: PIGLIN_SPAWN_EGG
+    name: '&6Загадочное яйцо призыва пиглина'
+    price: 150000
+    item:
+      material: PIGLIN_SPAWN_EGG
+      amount: 1
+
+  # загадочное яйцо призыва крипера
+  egg-creeper:
+    pool: DAILY
+    kind: ITEM
+    icon: CREEPER_SPAWN_EGG
+    name: '&aЗагадочное яйцо призыва крипера'
+    price: 120000
+    item:
+      material: CREEPER_SPAWN_EGG
+      amount: 1
+
+  # боевой фрагмент
+  battle-fragment:
+    pool: DAILY
+    kind: ITEM
+    icon: PRISMARINE_SHARD
+    name: '&cБоевой фрагмент'
+    lore:
+      - '&7Предмет для крафтов вашего сервера'
+    price: 45000
+    item:
+      material: PRISMARINE_SHARD
+      name: '&cБоевой фрагмент'
+
+  # контейнер
+  container:
+    pool: DAILY
+    kind: ITEM
+    icon: SHULKER_BOX
+    name: '&dКонтейнер'
+    price: 25000
+    item:
+      material: SHULKER_BOX
+      name: '&dКонтейнер'
+
+  # меч на Фермер II
+  farmer-sword:
+    pool: RARE
+    kind: ITEM
+    icon: NETHERITE_SWORD
+    name: '&dМеч на Фермер II'
+    price: 100000
+    item:
+      material: NETHERITE_SWORD
+      name: '&dМеч на Фермер II'
+      lore:
+        - '&7Фермер II'
+      unbreakable: true
+      enchants:
+        sharpness: 5
+        looting: 3
+
+  # книга на Фермер II
+  farmer-book-rare:
+    pool: RARE
+    kind: ITEM
+    icon: ENCHANTED_BOOK
+    name: '&dКнига на Фермер II'
+    price: 100000
+    item:
+      material: ENCHANTED_BOOK
+      name: '&dКнига на Фермер II'
+      lore:
+        - '&7Фермер II'
+
+  # ботинки Солнца (Нерушимые)
+  sun-boots:
+    pool: RARE
+    kind: ITEM
+    icon: NETHERITE_BOOTS
+    name: '&eБотинки Солнца &7(Нерушимые)'
+    price: 250000
+    item:
+      material: NETHERITE_BOOTS
+      name: '&eБотинки Солнца'
+      lore:
+        - '&7Нерушимые'
+      unbreakable: true
+      enchants:
+        protection: 4
+        feather_falling: 4
+        depth_strider: 3
+
+  # крушитель X (+100% урона по боссам)
+  crusher-x:
+    pool: RARE
+    kind: ITEM
+    icon: MACE
+    name: '&cКрушитель X &7(+100% урона по боссам)'
+    price: 250000
+    item:
+      material: MACE
+      name: '&cКрушитель X'
+      lore:
+        - '&7+100% урона по боссам'
+      unbreakable: true
+      enchants:
+        density: 5
+        breach: 4
+
+  # тнт-пушка (выстрел динамитом)
+  tnt-cannon:
+    pool: RARE
+    kind: ITEM
+    icon: CROSSBOW
+    name: '&4Тнт-пушка &7(выстрел динамитом)'
+    price: 125000
+    item:
+      material: CROSSBOW
+      name: '&4Тнт-пушка'
+      lore:
+        - '&7Выстрел динамитом'
+      unbreakable: true
+      enchants:
+        quick_charge: 3

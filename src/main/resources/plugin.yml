@@ -1,0 +1,33 @@
+name: cwBuyer
+main: dev.clowiance.buyer.Main
+version: '${version}'
+api-version: '1.21'
+folia-supported: true
+author: clowiance
+softdepend: [Vault]
+
+commands:
+  buyer:
+    description: Меню скупщика
+    aliases: [b]
+    usage: /<command> [shop|items|levels|auto|settings]
+    permission: cwbuyer.use
+  invest:
+    description: Меню инвестиций
+    usage: /<command>
+    permission: cwbuyer.use
+  cwbuyer:
+    description: Администрирование скупщика
+    usage: /<command> <reload|info|wipe|points|coins|booster|multiplier>
+    permission: cwbuyer.admin
+
+permissions:
+  cwbuyer.use:
+    description: Доступ к скупщику
+    default: true
+  cwbuyer.stinger:
+    description: Привилегия Stinger, повышенный прирост множителя
+    default: false
+  cwbuyer.admin:
+    description: Администрирование
+    default: op
